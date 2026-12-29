@@ -35,6 +35,16 @@
   language: python
   types: [python]
 
+- id: no-lambda-docker-bundling
+  name: Block Docker packaging of Python Lambda functions
+  description: >
+    Fails if a file imports or requires the CDK alpha package for Python Lambda functions,
+    which builds the Lambda package in a Docker image.
+  entry: no-lambda-docker-bundling
+  language: python
+  types: [text]
+  files: \.(py|[cm]?[jt]sx?|json|toml|lock|txt|in|cfg|ya?ml)$
+
 - id: no-push-from-main
   name: Block direct push to main/master
   description: >

@@ -54,6 +54,12 @@ repos:
         entry: python -m aws_precommit_hooks.check_cdk_nag_present
         language: system
         types: [python]
+      - id: no-lambda-docker-bundling
+        name: Block Docker packaging of Python Lambda functions
+        entry: python -m aws_precommit_hooks.check_lambda_docker_bundling
+        language: system
+        types: [text]
+        files: \.(py|[cm]?[jt]sx?|json|toml|lock|txt|in|cfg|ya?ml)$
       - id: no-push-from-main
         name: Block direct push to main/master
         entry: python -m aws_precommit_hooks.check_no_push_from_main

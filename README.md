@@ -59,6 +59,18 @@ only finds the name in the file. It does not prove that cdk-nag runs or passes. 
 pytest test that synthesises the stack with cdk-nag attached and asserts on the result. See
 [aws_precommit_hooks/check_cdk_nag_present.py](aws_precommit_hooks/check_cdk_nag_present.py).
 
+### `no-lambda-docker-bundling`
+
+Fails if a file imports or requires the CDK `aws-lambda-python-alpha` package. Its
+`PythonFunction` construct builds a Docker image to run `pip install`, and CDK does not delete the
+image. Use `pip` to download the Linux wheels instead, with `--platform`, `--python-version` and
+`--only-binary=:all:`. The hook reads code, requirements, manifests and lock files. Documentation
+and Python docstrings can name the package.
+
+To allow one line, add the comment `allow-lambda-docker-bundling` to it. To allow a file that
+cannot hold comments, such as `package.json`, add its path to `.precommit-hooks-allowlist.txt`. See
+[aws_precommit_hooks/check_lambda_docker_bundling.py](aws_precommit_hooks/check_lambda_docker_bundling.py).
+
 ## General Hooks
 
 These hooks are not specific to AWS. Any repo can use them.
@@ -106,12 +118,13 @@ default_install_hook_types: [pre-commit, pre-push]
 
 repos:
   - repo: https://github.com/MrDamienJones/precommit-hooks
-    rev: v1.1.0
+    rev: v1.2.0
     hooks:
       - id: no-real-aws-account-ids
       - id: no-destroy-removal-policy
       - id: no-committed-iac-state
       - id: require-cdk-nag-present
+      - id: no-lambda-docker-bundling
       - id: no-push-from-main
       - id: no-raw-data-files
       - id: no-personal-paths
